@@ -28,4 +28,9 @@ src/
 
 1. Crea `src/models/<slug>/info.md` con el frontmatter (`title`, `heading`, `summary`, `infoTitle` y, opcionalmente, `infoButton`, `emoji`, `accent`, `order`) y el texto en Markdown.
 2. Crea `src/models/<slug>/model.ts`. Debe exportar por defecto un `ModelDefinition` con el color de fondo, la cámara inicial y una función `build(ctx)`. Esa función arma la escena, luces incluidas, y devuelve `{ pickables, onPick, update }`.
+   Para el mantra que aparece al hacer clic, define `mantra: { text, audio? }` en el `ModelDefinition` y llama a `ctx.chant()` desde `onPick`. Si hay grabación, guárdala en la carpeta del modelo e impórtala con `import audio from './archivo.wav?url'`. Usa solo audio con licencia libre y cita la fuente en `info.md` y en los créditos.
 3. Con eso el modelo aparece en la portada y en `/<slug>/`. Si falta `model.ts`, el build falla con un aviso.
+
+## Créditos
+
+- Audio del mantra de Shiva: «[Om Namah Shivaya audio](https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav)», de शिव साहिल, vía Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

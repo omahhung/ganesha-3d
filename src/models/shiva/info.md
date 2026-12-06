@@ -1,7 +1,7 @@
 ---
 title: Shiva
 heading: ॐ Shiva
-summary: Mahadeva en meditación sobre el monte Kailash, con la luna creciente, el Ganges en su cabello y Nandi a sus pies.
+summary: Mahadeva en meditación sobre el monte Kailash, con la luna creciente en el cabello y Nandi a sus pies.
 infoTitle: La iconografía de Shiva
 infoButton: 📜 Iconografía
 emoji: 🔱
@@ -40,7 +40,7 @@ meditativa, y cada elemento tiene un significado:
   <dd>Shiva lleva la luna en el cabello. Representa el tiempo y sus ciclos, y el dominio de Shiva sobre ellos.</dd>
   <dt>🌊 El río Ganges (Gangadhara)</dt>
   <dd>Cuando la diosa Ganga descendió del cielo por las súplicas del rey Bhagiratha, su caída habría arrasado la Tierra.
-    Shiva la recibió en su cabello y la dejó fluir con suavidad. Por eso de su moño brota un pequeño chorro de agua.</dd>
+    Shiva la recibió en su cabello y la dejó fluir con suavidad. Muchas imágenes la muestran como un chorro de agua que brota de su moño.</dd>
   <dt>🐍 Vasuki, la serpiente</dt>
   <dd>El rey de las serpientes, que sirvió de cuerda para batir el océano, se enrosca en su cuello. Muestra que Shiva está
     más allá del miedo y de la muerte.</dd>
@@ -69,8 +69,11 @@ meditativa, y cada elemento tiene un significado:
 
 ### El mantra y las ofrendas
 **ॐ नमः शिवाय** (*Om Namah Shivaya*): «Om, reverencias a Shiva». Es el mantra de cinco sílabas (Panchakshara),
-*na-ma-shi-va-ya*, uno de los más recitados del hinduismo. Al hacer clic caen hojas de bilva y flores de datura,
+*na-ma-shi-va-ya*, uno de los más recitados del hinduismo. Al hacer clic se escucha el mantra y caen hojas de bilva y flores de datura,
 dos ofrendas tradicionales a Shiva.
+
+<p class="note">Audio del mantra: «<a href="https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav" target="_blank" rel="noopener">Om Namah Shivaya audio</a>»,
+  de शिव साहिल, vía Wikimedia Commons, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 
 <p class="note">Shiva se representa de muchas maneras: como Nataraja, el rey de la danza; como Ardhanarishvara, mitad Shiva y mitad Parvati;
   o en la forma abstracta del lingam. Esta escena muestra al asceta en meditación con los elementos más habituales.</p>

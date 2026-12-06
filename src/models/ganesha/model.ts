@@ -13,8 +13,9 @@ const ganesha: ModelDefinition = {
   background: 0x2a0f22,
   fog: { near: 16, far: 34 },
   camera: { position: [2.5, 3.6, 9.5], target: [0, 2.6, 0] },
+  mantra: { text: 'ॐ गं गणपतये नमः' },
 
-  build({ scene, flash }) {
+  build({ scene, chant }) {
     // ---------- Lights & floor ----------
     scene.add(new THREE.HemisphereLight(0xfff1dd, 0x5a2a3a, 1.3));
     const sun = new THREE.DirectionalLight(0xfff0d8, 1.8);
@@ -301,7 +302,7 @@ const ganesha: ModelDefinition = {
         scene.add(p);
         petals.push(p);
       }
-      flash('ॐ गं गणपतये नमः');
+      chant();
     }
 
     return {

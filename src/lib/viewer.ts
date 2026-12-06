@@ -4,7 +4,7 @@ import type { ModelDefinition, ViewerContext } from './types';
 
 /**
  * Shared viewer: renderer, camera, orbit controls, HUD buttons, click picking,
- * caption flash, resize and the animation loop. The model only builds its scene.
+ * caption flash, mantra audio, resize and the animation loop. The model only builds its scene.
  * Expects the elements rendered by ViewerLayout.astro.
  */
 export function startViewer(def: ModelDefinition) {
@@ -45,7 +45,37 @@ export function startViewer(def: ModelDefinition) {
     captionTimer = setTimeout(() => (caption.style.opacity = '0'), ms);
   }
 
-  const ctx: ViewerContext = { scene, camera, controls, renderer, flash };
+  // ---------- Mantra (caption + recording) ----------
+  const MUTE_KEY = 'mantra-muted';
+  let muted = localStorage.getItem(MUTE_KEY) === '1';
+  const audio = def.mantra?.audio ? new Audio(def.mantra.audio) : null;
+  if (audio) audio.preload = 'auto';
+  const soundBtn = document.getElementById('sound')!;
+  soundBtn.hidden = !audio; // only models with a recording get the button
+  const showSound = () => {
+    soundBtn.textContent = muted ? '🔇' : '🔊';
+    soundBtn.setAttribute('aria-pressed', String(!muted));
+    soundBtn.title = muted ? 'Activar el audio del mantra' : 'Silenciar el audio del mantra';
+  };
+  showSound();
+  soundBtn.onclick = () => {
+    muted = !muted;
+    localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
+    if (muted) audio?.pause();
+    showSound();
+  };
+  function chant() {
+    const playing = !!audio && !muted;
+    // keep the caption up while the recording plays
+    const ms = playing && Number.isFinite(audio!.duration) ? Math.max(2500, audio!.duration * 1000 + 400) : 2500;
+    if (def.mantra) flash(def.mantra.text, ms);
+    if (audio && playing) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+  }
+
+  const ctx: ViewerContext = { scene, camera, controls, renderer, flash, chant };
   const model = def.build(ctx);
 
   // ---------- HUD buttons ----------

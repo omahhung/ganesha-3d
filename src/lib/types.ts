@@ -11,6 +11,8 @@ export interface ViewerContext {
   renderer: THREE.WebGLRenderer;
   /** Briefly show a large caption over the scene. */
   flash(text: string, ms?: number): void;
+  /** Show the model's mantra as a caption and play its recording, if any (unless muted). */
+  chant(): void;
 }
 
 /** What a model returns once built. */
@@ -32,6 +34,12 @@ export interface ModelDefinition {
     minDistance?: number;
     maxDistance?: number;
     maxPolarAngle?: number;
+  };
+  /** Mantra shown (and played, if there is a recording) by ctx.chant(). */
+  mantra?: {
+    text: string;
+    /** Recording URL: import it with `?url` from the model folder. */
+    audio?: string;
   };
   build(ctx: ViewerContext): ModelInstance;
 }

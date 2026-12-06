@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { createToonKit } from '../../lib/toon';
 import type { ModelDefinition, Vec3 } from '../../lib/types';
+// "Om Namah Shivaya audio" by शिव साहिल, CC BY-SA 4.0, via Wikimedia Commons
+// https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav
+import mantraAudio from './om-namah-shivaya.wav?url';
 
 const V3 = THREE.Vector3;
 
@@ -8,7 +11,7 @@ const V3 = THREE.Vector3;
 const SKIN = 0x7aa6e6, SKIN_DARK = 0x5a86cc, THROAT = 0x2c4a9c, HAIR = 0x2a1c18, LIP = 0xb04a6a,
       DARK = 0x10131f, ASH = 0xf4f1ea, RUDRAKSHA = 0x7a3f1d, GOLD = 0xf2b632, TIGER = 0xe8902a,
       STRIPE = 0x2a1608, ROCK = 0x6f7590, ROCK_DARK = 0x565b75, SNAKE = 0x3d7a4a, SNAKE_L = 0x58a067,
-      STEEL = 0xc2c7d4, MOON = 0xfff3c4, GANGA = 0x8fd3ff, NANDI = 0xf2eee6, HORN = 0x4a4040,
+      STEEL = 0xc2c7d4, MOON = 0xfff3c4, NANDI = 0xf2eee6, HORN = 0x4a4040,
       CLOTH = 0xb8202c, SNOW = 0xdfe6f2, MOUNTAIN = 0x4a5578, BILVA = 0x5aa040;
 
 const BG = 0x101935;
@@ -17,8 +20,9 @@ const shiva: ModelDefinition = {
   background: BG,
   fog: { near: 16, far: 34 },
   camera: { position: [2.5, 3.4, 9.5], target: [0, 2.4, 0] },
+  mantra: { text: 'ॐ नमः शिवाय', audio: mantraAudio },
 
-  build({ scene, flash }) {
+  build({ scene, chant }) {
     // ---------- Night on Kailash: lights, snow, mountains, stars ----------
     scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2b3355, 1.3));
     const moonLight = new THREE.DirectionalLight(0xeef2ff, 1.8);
@@ -178,7 +182,7 @@ const shiva: ModelDefinition = {
     eyeGlow.position.set(...face(0, 3.485, 0.25));
     head.add(eyeGlow);
 
-    // ---------- Jata (matted hair), crescent moon and the Ganga ----------
+    // ---------- Jata (matted hair) and crescent moon ----------
     part(sphere(0.44), HAIR, { parent: head, pos: [0, 3.33, -0.02], scale: [0.92, 1.06, 0.92], outline: 1.03 });
     part(new THREE.TorusGeometry(0.2, 0.1, 12, 32), HAIR, { parent: head, pos: [0, 3.85, -0.02], rot: [Math.PI / 2, 0, 0], outline: 1.04 });
     part(sphere(0.2), HAIR, { parent: head, pos: [0, 4.04, -0.02], scale: [1, 1.3, 1], outline: 1.04 });
@@ -196,15 +200,6 @@ const shiva: ModelDefinition = {
 
     const moon = part(new THREE.TorusGeometry(0.18, 0.04, 8, 28, Math.PI * 1.1), MOON, { parent: head, pos: [0.27, 4.0, 0.12], rot: [0, -0.3, 0.9], outline: 1.15 });
     (moon as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: MOON }); // glows softly
-
-    const gangaPts: Vec3[] = [[0, 4.38, -0.02], [0.05, 4.6, 0.02], [0.22, 4.72, 0.08], [0.4, 4.6, 0.12]];
-    taperTube(gangaPts, 0.05, 0.022, GANGA, { parent: head });
-    const drops: { m: THREE.Mesh; phase: number }[] = [];
-    for (let i = 0; i < 10; i++) {
-      const m = new THREE.Mesh(sphere(0.022, 8), new THREE.MeshBasicMaterial({ color: GANGA }));
-      head.add(m);
-      drops.push({ m, phase: i / 10 });
-    }
 
     // ---------- Vasuki around the neck ----------
     const snake = new THREE.Group();
@@ -291,7 +286,7 @@ const shiva: ModelDefinition = {
         petals.push(p);
       }
       glowUntil = now + 2.5;
-      flash('ॐ नमः शिवाय');
+      chant();
     }
 
     return {
@@ -310,14 +305,6 @@ const shiva: ModelDefinition = {
         const glow = THREE.MathUtils.clamp((glowUntil - t) / 0.6, 0, 1);
         thirdEyeMat.emissiveIntensity = glow * (1.6 + Math.sin(t * 20) * 0.3);
         eyeGlow.intensity = glow * 0.6;
-
-        // the Ganga spilling from the jata
-        const end = gangaPts[gangaPts.length - 1];
-        drops.forEach((d) => {
-          const u = (t * 0.6 + d.phase) % 1;
-          d.m.position.set(end[0] + u * 0.25, end[1] - 2.2 * u * u + 0.1 * u, end[2] + u * 0.12);
-          d.m.visible = u < 0.55;
-        });
 
         // snowfall
         const pos = snowGeo.attributes.position as THREE.BufferAttribute;
