@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+
+const models = (await getCollection('models')).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos 3D</title>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Modelos 3D</h1>
+    <p>Elige un modelo para explorarlo en 3D.</p>
+  </header>
+  <ul class="grid">
+    {models.map(({ id, data }) => (
+      <li>
+        <a class="card" href={`${base}${id}/`} style={`--accent:${data.accent};--accent-from:${data.accentFrom}`}>
+          <span class="emoji" aria-hidden="true">{data.emoji}</span>
+          <h2>{data.title}</h2>
+          <p>{data.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</main>
+
+<style is:global>
+  :root { --ink:#3a1606; --gold:#c98a12; }
+  html { background:#2a0f22; }
+  body { margin:0; min-height:100vh; font-family: Georgia, "Times New Roman", serif; color:#fff3dd;
+         background:radial-gradient(ellipse at top, #4a1a36, #2a0f22 70%); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px; }
+  header h1 { margin:0 0 6px; font-size:clamp(30px, 6vw, 44px); color:#ffd36b; text-shadow:0 0 14px rgba(255,140,26,.5); }
+  header p { margin:0 0 32px; font-family:system-ui, sans-serif; opacity:.8; }
+  .grid { list-style:none; margin:0; padding:0; display:grid; gap:20px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+  .card { display:block; height:100%; box-sizing:border-box; padding:20px; border-radius:18px; text-decoration:none;
+          color:var(--ink); background:#fff8ec; border:3px solid var(--gold); box-shadow:0 10px 30px rgba(0,0,0,.4);
+          transition:transform .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.5); }
+  .emoji { display:grid; place-items:center; height:110px; margin:-20px -20px 14px; border-radius:15px 15px 0 0;
+           font-size:56px; background:linear-gradient(135deg, var(--accent-from), var(--accent)); }
+  .card h2 { margin:0 0 6px; font-size:22px; }
+  .card p { margin:0; font:14px/1.45 system-ui, sans-serif; opacity:.85; }
+</style>
+</body>
+</html>

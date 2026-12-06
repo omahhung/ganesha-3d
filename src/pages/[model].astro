@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import ViewerLayout from '../layouts/ViewerLayout.astro';
+
+export async function getStaticPaths() {
+  const scenes = import.meta.glob('../models/*/model.ts');
+  const entries = await getCollection('models');
+  return entries.map((entry) => {
+    if (!scenes[`../models/${entry.id}/model.ts`]) {
+      throw new Error(`src/models/${entry.id}/info.md has no model.ts next to it`);
+    }
+    return { params: { model: entry.id }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<ViewerLayout title={d.title} heading={d.heading} slug={entry.id}
+              infoTitle={d.infoTitle} infoButton={d.infoButton} accent={d.accent}
+              accentFrom={d.accentFrom}>
+  <Content />
+</ViewerLayout>
+
+<script>
+  import { startViewer } from '../lib/viewer';
+  import type { ModelDefinition } from '../lib/types';
+
+  // Each model is its own chunk; only the one for this page is downloaded.
+  const scenes = import.meta.glob<{ default: ModelDefinition }>('../models/*/model.ts');
+  const load = scenes[`../models/${document.body.dataset.model}/model.ts`];
+  load?.().then((m) => startViewer(m.default));
+</script>

@@ -1,0 +1,92 @@
+---
+// Shared shell for every 3D model page: HUD, control buttons, info dialog and caption.
+// The model's info text goes in the default slot.
+interface Props {
+  title: string;
+  heading: string;
+  slug: string;
+  infoTitle: string;
+  infoButton: string;
+  accent: string;
+  accentFrom: string;
+}
+const { title, heading, slug, infoTitle, infoButton, accent, accentFrom } = Astro.props;
+const home = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} 3D</title>
+</head>
+<body data-model={slug} style={`--accent:${accent};--accent-from:${accentFrom}`}>
+<div class="hud">
+  <a class="back" href={home}>← Modelos</a>
+  <h1>{heading}</h1>
+  <p>Arrastra para rotar · Rueda / pellizco para zoom · Clic derecho para desplazar · Haz clic en el modelo</p>
+</div>
+<div class="controls">
+  <button id="infoBtn" title="Más información">{infoButton}</button>
+  <button id="zoomIn" title="Acercar">＋</button>
+  <button id="zoomOut" title="Alejar">－</button>
+  <button id="spin" aria-pressed="false" title="Rotación automática">⟳ Girar</button>
+  <button id="reset" title="Restablecer vista">Restablecer</button>
+</div>
+<div id="caption" aria-live="polite"></div>
+
+<dialog id="info" aria-labelledby="infoTitle">
+  <header>
+    <h2 id="infoTitle">{infoTitle}</h2>
+    <button id="infoClose" class="close" aria-label="Cerrar">✕</button>
+  </header>
+  <div class="body">
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  const info = document.getElementById('info') as HTMLDialogElement;
+  document.getElementById('infoBtn')!.onclick = () => info.showModal();
+  document.getElementById('infoClose')!.onclick = () => info.close();
+  info.addEventListener('click', (e) => { if (e.target === info) info.close(); }); // click on backdrop closes
+</script>
+
+<style is:global>
+  :root { --ink:#3a1606; --panel:rgba(255,244,225,.88); --gold:#c98a12; }
+  html, body { margin:0; height:100%; overflow:hidden; font-family: Georgia, "Times New Roman", serif; background:#2a0f22; }
+  canvas { display:block; touch-action:none; }
+  .hud { position:fixed; left:16px; top:16px; color:var(--ink); background:var(--panel);
+         padding:12px 16px; border-radius:14px; border:2px solid var(--gold);
+         box-shadow:0 4px 18px rgba(0,0,0,.35); max-width:min(320px, calc(100% - 64px)); }
+  .hud .back { display:inline-block; margin-bottom:4px; font:600 12px system-ui, sans-serif; color:#a3341b; text-decoration:none; }
+  .hud .back:hover { text-decoration:underline; }
+  .hud h1 { margin:0 0 4px; font-size:22px; }
+  .hud p { margin:0 0 6px; font-size:13px; opacity:.85; font-family:system-ui, sans-serif; }
+  .controls { position:fixed; right:16px; bottom:16px; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .controls button { font:600 15px system-ui, sans-serif; color:var(--ink); background:var(--panel);
+         border:2px solid var(--gold); border-radius:12px; padding:8px 14px; cursor:pointer; min-width:44px; }
+  .controls button:hover { background:#fff; }
+  .controls button[aria-pressed="true"] { background:#ffc857; }
+  #info { width:min(640px, calc(100% - 32px)); max-height:min(85vh, 760px); padding:0; border:3px solid var(--gold);
+          border-radius:18px; background:#fff8ec; color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.5); overflow:hidden; }
+  #info[open] { display:flex; flex-direction:column; }
+  #info::backdrop { background:rgba(20,5,15,.6); backdrop-filter:blur(3px); }
+  #info header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px;
+                 background:linear-gradient(90deg, var(--accent-from), var(--accent)); color:#fff7e0; }
+  #info h2 { margin:0; font-size:21px; }
+  #info .close { background:none; border:2px solid #fff7e0; color:#fff7e0; border-radius:50%; width:34px; height:34px;
+                 font-size:16px; cursor:pointer; flex:none; }
+  #info .close:hover { background:rgba(255,255,255,.2); }
+  #info .body { overflow-y:auto; padding:6px 22px 20px; line-height:1.5; font-size:15px; }
+  #info h3 { margin:18px 0 6px; color:#a3341b; border-bottom:1px solid #ecd3a8; padding-bottom:4px; font-size:17px; }
+  #info dt { font-weight:700; margin-top:10px; }
+  #info dd { margin:2px 0 0 0; font-family:system-ui, sans-serif; font-size:14px; }
+  #info p { font-family:system-ui, sans-serif; font-size:14px; }
+  #info .note { opacity:.75; font-style:italic; margin-top:14px; }
+  #caption { position:fixed; left:50%; top:9%; transform:translateX(-50%); font-size:clamp(22px, 5vw, 40px);
+             color:#ffd36b; text-shadow:0 0 12px #ff8c1a, 0 2px 2px #000; opacity:0; transition:opacity .6s;
+             pointer-events:none; white-space:nowrap; }
+</style>
+</body>
+</html>
