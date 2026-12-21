@@ -2,11 +2,13 @@
 
 Sitio Astro con modelos 3D hechos en three.js. Cada modelo tiene su propia página y la portada los lista.
 
+Requiere [Bun](https://bun.sh).
+
 ```sh
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # sitio estático en dist/
-npm run check    # chequeo de tipos
+bun install
+bun run dev      # http://localhost:4321
+bun run build    # sitio estático en dist/
+bun run check    # chequeo de tipos
 ```
 
 ## Estructura
