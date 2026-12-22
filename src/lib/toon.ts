@@ -15,12 +15,12 @@ export interface PartOptions {
  * Cel-shaded modelling kit: toon materials plus an inverted-hull outline.
  * `root` is the default parent for every part.
  */
-export function createToonKit(root: THREE.Object3D, { outlineColor = 0x2a0e06, accent = 0xf2b632 } = {}) {
+export function createToonKit(root: THREE.Object3D, { outlineColor = 0x2a0e06, accent = 0xf2b632, gradientMap = null as THREE.Texture | null } = {}) {
   const outlineMat = new THREE.MeshBasicMaterial({ color: outlineColor, side: THREE.BackSide });
   const mats = new Map<number, THREE.MeshToonMaterial>();
   const toon = (c: number) => {
     let m = mats.get(c);
-    if (!m) mats.set(c, (m = new THREE.MeshToonMaterial({ color: c })));
+    if (!m) mats.set(c, (m = new THREE.MeshToonMaterial({ color: c, gradientMap })));
     return m;
   };
   const sphere = (r: number, seg = 32) => new THREE.SphereGeometry(r, seg, seg);

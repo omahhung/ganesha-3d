@@ -10,6 +10,7 @@ Sitio Astro con modelos 3D (three.js) de deidades hindúes. Estructura y pasos p
 ## Código
 - El proyecto usa Bun como gestor de paquetes y como runtime (los scripts llevan `bun --bun`, sin eso Astro correría en Node). No usar npm: un `package-lock.json` haría que el workflow de Pages volviera a npm.
 - Los modelos se construyen con el kit de `src/lib/toon.ts` (material toon + contorno por casco invertido). Las coordenadas son tuplas `Vec3`; los arrays literales asignados a variables necesitan anotación `Vec3[]` o `as const` para pasar el chequeo estricto.
+- Para formas orgánicas sin uniones visibles usar `sculpt()` de `src/lib/sculpt.ts` (así está hecho Ganesha, repartido en `head.ts`, `body.ts` y `scenery.ts`). La resolución (`cell`) afecta el tiempo de carga.
 - Convención de escena: y hacia arriba, la figura mira a +z, cámara por defecto delante y a la derecha.
 - three.js está en 0.188; `Clock` y `PCFSoftShadowMap` están obsoletos (usar `Timer` y `PCFShadowMap`).
 - TypeScript se queda en 6.x hasta que `@astrojs/check` acepte la 7 (su peerDependency llega a `^6.0.0`).

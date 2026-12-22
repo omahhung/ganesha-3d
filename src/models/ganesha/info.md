@@ -31,6 +31,9 @@ tradicional tiene un significado simbólico:
     el <i>Mahabharata</i> mientras el sabio Vyasa se lo dictaba. Simboliza el sacrificio por el conocimiento y la superación de los opuestos.</dd>
   <dt>Vientre prominente</dt>
   <dd>Contiene el universo entero; también expresa la capacidad de digerir con serenidad todas las experiencias de la vida, buenas y malas.</dd>
+  <dt>Cordón sagrado (yajnopavita)</dt>
+  <dd>El hilo blanco que cruza el pecho desde el hombro izquierdo hasta la cadera derecha. Señala la iniciación en el estudio
+    y el conocimiento sagrado. En algunas imágenes lo reemplaza una serpiente.</dd>
   <dt>🐍 Serpiente en la cintura</dt>
   <dd>La serpiente (a menudo identificada con Vasuki) le sirve de cinturón. Representa la energía vital dominada y el vínculo con Shiva,
     que también lleva serpientes.</dd>
@@ -59,6 +62,9 @@ tradicional tiene un significado simbólico:
   <dd>El loto crece en el barro pero florece limpio: pureza y elevación por encima de las circunstancias.</dd>
   <dt>Corona (mukuta) y halo de llamas</dt>
   <dd>Señalan su realeza divina y la luz que irradia. El halo con llamas (prabhavali) es habitual en las imágenes de culto.</dd>
+  <dt>Rangoli</dt>
+  <dd>El dibujo de colores en el suelo. Se hace con polvos, arroz o flores para recibir a la divinidad y a los invitados,
+    sobre todo en festivales como Ganesh Chaturthi y Diwali.</dd>
   <dt>Tilak, guirnalda y lámparas</dt>
   <dd>La marca en la frente, la guirnalda de caléndulas y las diyas (lámparas de aceite) forman parte de la ofrenda y la devoción cotidianas.</dd>
 </dl>

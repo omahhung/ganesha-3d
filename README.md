@@ -17,6 +17,7 @@ bun run check    # chequeo de tipos
 src/
   lib/viewer.ts               visor compartido: renderer, cámara, controles, botones, clic, animación
   lib/toon.ts                 kit de modelado cel-shading: part, limb, bangle, taperTube…
+  lib/sculpt.ts               superficies continuas: mezcla suave de conos y elipsoides
   lib/types.ts                contrato que cumple cada modelo (ModelDefinition)
   layouts/ViewerLayout.astro  panel, botones y diálogo de información
   models/<slug>/
